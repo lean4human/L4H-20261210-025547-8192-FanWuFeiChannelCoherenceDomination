@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean also admits empty input or output index types. The paper uses normalized states on positive-dimensional systems, and the disproof uses two nonempty qubit systems. Ancillary size zero gives a trivial positivity condition.",
+      "clause": "finite-cptp",
+      "conclusion": "Complete positivity and trace preservation are the channel antecedents of the universal coherence comparison.",
+      "definitions": "Matrix coordinates fix the reference bases. The amplification tensors the map with the ancillary identity and transports the linear map through reindexed matrix-unit bases.",
+      "dependencies": "Target lines 5–25 define the amplification and complete positivity with Mathlib matrix operations. Lines 53–55 place the conditions on the linear map.",
+      "hypotheses": "Complete positivity requires that each amplified map preserve positive semidefiniteness. Trace preservation is imposed on every input matrix.",
+      "nonvacuity": "The matrix identity channel in dimension two meets both assumptions. The pinned result supplies a second CPTP example by constructing a qubit measure-and-prepare channel.",
+      "quantifiers": "Both systems and the complex-linear map are universally quantified. Complete positivity tests every natural ancillary size and every positive semidefinite input on the product system.",
+      "scope_and_credit": "The physical channel domain comes from Fan, Wu and Fei, §2, pp. 2–3. The pinned TrureTuring proof supplies a channel witnessing failure of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are excluded and two is included. The limiting comparison as α approaches one is outside the fixed-order statement.",
+      "clause": "order-and-comparison",
+      "conclusion": "The conjectural C ≥ tilde C is written with tilde C on the left of ≤. The registered proposition is the positive universal comparison.",
+      "definitions": "The disjunction in Lean encodes 0 < α < 1 or 1 < α ≤ 2. The two names denote the normalized Choi-state and dephasing-based measures.",
+      "dependencies": "Target lines 28–49 instantiate the quantities in the comparison. Eq. (8) gives the order range and §3 and §5 give the comparison direction.",
+      "hypotheses": "The order range is the one in Eq. (8) for z = 1. The channel conditions appear on the preceding Lean line.",
+      "nonvacuity": "The order range contains both 1/2 and 2. The pinned result tests the included endpoint 2 on a valid channel in positive dimensions.",
+      "quantifiers": "The comparison holds as a proposed requirement for each finite CPTP channel and every real α in the union of the two intervals.",
+      "scope_and_credit": "Fan, Wu and Fei propose the conjecture on p. 8 and restate it on p. 16. They establish the commuting case in §3. TrureTuring supplies the pinned refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both scalar denominators are nonzero on the allowed order range. Lean implements spectral powers by real continuous functional calculus, including its convention at zero eigenvalues.",
+      "clause": "renyi-divergence",
+      "conclusion": "At z = 1 the matrix exponent z in Eq. (2) disappears and Eq. (1) supplies the scalar exponent and normalization. The Hermitian sandwich has real trace.",
+      "definitions": "The trace contains the ordered product of σ to power (1−α)/2, ρ to power α and σ to power (1−α)/2. The real trace component is raised to 1/α before subtracting one and dividing by α−1.",
+      "dependencies": "The frozen definition uses Mathlib functional calculus, matrix multiplication, trace, complex real part and real exponentiation. Upstream lines 102–106 have the same expression.",
+      "hypotheses": "The paper defines the divergence for quantum states. The Lean function has a matrix signature and receives its state arguments from the surrounding measure definitions.",
+      "nonvacuity": "In the decisive witness evaluations at α = 2 the second arguments I₄/4 and I₂/2 both have strictly positive spectrum, so the negative powers are evaluated at positive eigenvalues.",
+      "quantifiers": "The divergence takes two matrices on one finite basis and a real order α. The outer proposition restricts α to the displayed intervals.",
+      "scope_and_credit": "Equations (1)–(2) are the paper source for the divergence. The explicit real-part and functional-calculus choices are those of the frozen Lean target and pinned claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the formalization inversion is total even at zero cardinality. The physical Choi formula and the two-dimensional witness both use a nonzero denominator.",
+      "clause": "normalized-choi",
+      "conclusion": "The inverse input cardinality is exactly the prefactor of the normalized Choi state. The matrix is the first divergence argument in the Choi-state coherence.",
+      "definitions": "The input unit E_ij is Matrix.single i j 1. The Choi entry uses the input indices for the unit and the output indices for the selected entry of its image.",
+      "dependencies": "Eq. (5) and the normalized maximally entangled vector on p. 4 give the prefactor. Mathlib supplies the cardinality, matrix unit and matrix coordinates.",
+      "hypotheses": "The physical Choi normalization requires positive input dimension. Trace preservation ensures unit trace, and complete positivity gives positivity of the Choi matrix.",
+      "nonvacuity": "At the witness the input cardinality is two and the product basis has four indices. Its Choi matrix therefore yields an actual normalized bipartite state.",
+      "quantifiers": "The sum ranges over both input-basis indices. The Lean entry expression is evaluated at arbitrary product-basis row and column indices.",
+      "scope_and_credit": "The normalized Choi state is the construction used by Fan, Wu and Fei in §2. TrureTuring evaluates it on the pinned counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The channel form of Eq. (7) also requires a Choi marginal condition. The witness comparison state I₄/4 is the Choi state of the completely depolarizing qubit channel and meets that condition.",
+      "clause": "incoherent-state-infimum",
+      "conclusion": "Lean uses sInf to represent the minimum value in the state formulation. Where the minimum is attained the two values agree, and the conjecture compares those values.",
+      "definitions": "The diagonal reconstruction equation is the incoherence condition. The divergence places the normalized Choi state first and the comparison state second.",
+      "dependencies": "The infimum uses the divergence at Target lines 28–32 and the normalized Choi entry at line 41. The fixed proof uses its feasible point to bound the infimum from above.",
+      "hypotheses": "The reference matrix satisfies all three conditions: positivity, trace one and diagonality. These are the Eq. (7) state-form conditions used with Eqs. (3), (5) and (8).",
+      "nonvacuity": "A normalized identity is a feasible diagonal density matrix on any nonempty product basis. Upstream lines 284–308 supply it and a lower bound on the witness value set.",
+      "quantifiers": "For fixed α and φ the real divergence values range over every positive semidefinite trace-one diagonal matrix on the product basis.",
+      "scope_and_credit": "The frozen target adopts the authors’ state-coherence reading. The upstream upper bound also uses a valid incoherent-channel Choi state, so the strict witness applies with either comparison domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two fixed bases may differ in size. The diagonal operation fixes an already diagonal state, including either computational basis state of the witness system.",
+      "clause": "complete-dephasing",
+      "conclusion": "The first divergence argument applies φ after input dephasing. The second argument applies output dephasing after φ.",
+      "definitions": "Matrix.diagonal of the diagonal entries implements Eq. (9) by keeping exactly the diagonal entries and setting the off-diagonal entries to zero.",
+      "dependencies": "Mathlib Matrix.diagonal implements both operations in Target line 49. The enclosing definition supplies the input and output matrix types.",
+      "hypotheses": "The input ρ is a density matrix, the channel maps it into the output system, and the two dephasing maps act on their respective matrix spaces.",
+      "nonvacuity": "The basis state diag(1,0) is admissible and is fixed by input dephasing. The upstream proof uses it to evaluate the ordered pair of outputs.",
+      "quantifiers": "The two dephasing operations reconstruct the diagonal for every coordinate of the respective input and output bases.",
+      "scope_and_credit": "Definition 3 gives complete dephasing, and Definition 4 gives the two compositions. The same source proves the comparison for commuting channels in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure, mixed and singular density matrices are all allowed. Eq. (10) defines the full domain and the source separately discusses pure-state attainment in Theorem 2.",
+      "clause": "all-input-supremum",
+      "conclusion": "The dephasing-based measure is the supremum over that entire input-state domain. The universal target places this supremum below or equal to the Choi-state quantity.",
+      "definitions": "The measure tilde C is sSup of the divergence taking φ(Δ_A(ρ)) first and Δ_B(φ(ρ)) second.",
+      "dependencies": "The definition uses Mathlib sSup, the trace and positivity tests in line 47 and the two compositions and divergence in lines 48–49.",
+      "hypotheses": "The input condition is exactly positive semidefiniteness and trace one. The definition ranges over every input state, including diagonal and nondiagonal states.",
+      "nonvacuity": "On a nonempty input basis a normalized identity supplies an input. The pinned qubit proof supplies a basis-state value of 1/4 and a bound above for the witness value set.",
+      "quantifiers": "Each input density matrix contributes one ordered-output divergence to the set of real values defining the supremum.",
+      "scope_and_credit": "The supremum over all input states is Fan, Wu and Fei’s Eq. (10), p. 7. The witness lower bound for its value is part of the pinned TrureTuring proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8097bfac0cb405caf3689104351e2f127a951abf4a5fc2b37feee840a711ec72",
+  "repository": "lean4human/L4H-20261210-025547-8192-FanWuFeiChannelCoherenceDomination",
+  "reviewer_operation": "site-review-5fksd0QHjeV8JwI-xRTkeidhnVfeE9SBGTaZylMham8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement retains the all-channel comparison in §3 and §5 and the full order range of Eq. (8). The matched clauses cover the fixed bases, CPTP hypotheses, Choi normalization, divergence, dephasing and both optimization domains. The state-form convention and the positive-dimensional scope of the paper are recorded. The paper gives the commuting special case and poses one general conjecture.",
+  "source_digest": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8",
+  "target_id": "proposition"
+}
