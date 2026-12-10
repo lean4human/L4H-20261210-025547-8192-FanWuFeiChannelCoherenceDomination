@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ index the input and output bases, and let $\\mathcal D(A)$ and $\\mathcal D(B)$ denote their positive semidefinite trace-one matrices. Let $\\mathcal I(A\\times B)$ be the density matrices diagonal in the product basis. The channel acts linearly on all input matrices. Complete positivity requires $\\phi\\otimes\\mathrm{id}_n$ to preserve positive semidefiniteness for each ancillary dimension $n$, and trace preservation requires $\\operatorname{Tr}\\phi(X)=\\operatorname{Tr}X$ for every input matrix $X$.",
+      "id": "finite-cptp",
+      "lean_fragment": "  ∀ (a b : Type) [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (φ : Matrix a a ℂ →ₗ[ℂ] Matrix b b ℂ),\n    FanWuFei.completelyPositive φ → (∀ x, (φ x).trace = x.trace) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every completely positive trace-preserving linear map $\\phi$ between finite-dimensional quantum systems with fixed reference bases, and every real $\\alpha\\in(0,1)\\cup(1,2]$, does the Choi-state coherence dominate the dephasing-based coherence?\n$$\nC_{\\alpha,1}(\\phi)\\ \\ge\\ \\widetilde C_{\\alpha,1}(\\phi).\n$$",
+      "id": "order-and-comparison",
+      "lean_fragment": "      ∀ α : ℝ, (0 < α ∧ α < 1) ∨ (1 < α ∧ α ≤ 2) →\n        FanWuFei.commutativityCoherence α φ ≤ FanWuFei.coherence α φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $z=1$, the generalized Rényi divergence in Eqs. (1) and (2) is\n$$\nD_{\\alpha,1}(\\rho,\\sigma)=\n\\frac{\\bigl(\\operatorname{Re}\\operatorname{Tr}[\n\\sigma^{(1-\\alpha)/2}\\rho^\\alpha\\sigma^{(1-\\alpha)/2}]\\bigr)^{1/\\alpha}-1}{\\alpha-1}.\n$$",
+      "id": "renyi-divergence",
+      "lean_fragment": "noncomputable def FanWuFei.renyiDiv {c : Type} [Fintype c] [DecidableEq c]\n    (α : ℝ) (ρ σ : Matrix c c ℂ) : ℝ :=\n  ((RCLike.re (cfc (fun x : ℝ => x ^ ((1 - α) / 2)) σ *\n    cfc (fun x : ℝ => x ^ α) ρ * cfc (fun x : ℝ => x ^ ((1 - α) / 2)) σ).trace) ^\n    (1 / α) - 1) / (α - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E_{ij}$ for the input matrix unit and set\n$$\nM_\\phi=\\frac{1}{|A|}\\sum_{i,j\\in A} E_{ij}\\otimes\\phi(E_{ij}).\n$$",
+      "id": "normalized-choi",
+      "lean_fragment": "    r = FanWuFei.renyiDiv α\n      (fun p q => (Fintype.card a : ℂ)⁻¹ * φ (single p.1 q.1 1) p.2 q.2) σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Matrix powers in the Lean target use the real continuous functional calculus. The Choi-state form of Eq. (7) and the all-input-state supremum of Eq. (10) give\n$$\nC_{\\alpha,1}(\\phi)=\n\\inf_{\\sigma\\in\\mathcal I(A\\times B)}D_{\\alpha,1}(M_\\phi,\\sigma),\n$$",
+      "id": "incoherent-state-infimum",
+      "lean_fragment": "  sInf {r | ∃ σ : Matrix (a × b) (a × b) ℂ,\n    (σ.PosSemidef ∧ σ.trace = 1) ∧ diagonal (fun i => σ i i) = σ ∧\n    r = FanWuFei.renyiDiv α\n      (fun p q => (Fintype.card a : ℂ)⁻¹ * φ (single p.1 q.1 1) p.2 q.2) σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\Delta_A$ keeps the diagonal entries in the input basis and sets the other entries to zero. Define $\\Delta_B$ in the output basis in the same way.",
+      "id": "complete-dephasing",
+      "lean_fragment": "      (φ (diagonal (fun i => ρ i i))) (diagonal (fun i => φ ρ i i))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widetilde C_{\\alpha,1}(\\phi)=\n\\sup_{\\rho\\in\\mathcal D(A)}\nD_{\\alpha,1}\\bigl(\\phi(\\Delta_A(\\rho)),\\Delta_B(\\phi(\\rho))\\bigr).\n$$",
+      "id": "all-input-supremum",
+      "lean_fragment": "  sSup {r | ∃ ρ : Matrix a a ℂ, (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n    r = FanWuFei.renyiDiv α\n      (φ (diagonal (fun i => ρ i i))) (diagonal (fun i => φ ρ i i))}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-914891a564d20aff826b4351ecd7302197675f86",
+  "reading": {
+    "en": {
+      "contribution": "The target records the universal comparison at z = 1, with the full order range, the diagonal-state reading of Choi coherence and the supremum over all input density matrices.",
+      "credit": "Jiaorui Fan, Zhaoqi Wu and Shao-Ming Fei proposed the comparison and established the dephasing-commuting case. TrureTuring contributors supply the pinned refutation at order two.",
+      "motivation": "The normalized Choi state measures channel coherence in one way. The largest divergence between dephasing before and after the channel measures it in another. The conjecture asks for a uniform comparison.",
+      "statement": "For every completely positive trace-preserving linear map $\\phi$ between finite-dimensional quantum systems with fixed reference bases, and every real $\\alpha\\in(0,1)\\cup(1,2]$, does the Choi-state coherence dominate the dephasing-based coherence?\n$$\nC_{\\alpha,1}(\\phi)\\ \\ge\\ \\widetilde C_{\\alpha,1}(\\phi).\n$$",
+      "title": "Fan–Wu–Fei conjecture on channel coherence domination"
+    },
+    "zh": {
+      "contribution": "形式化固定 z = 1 时对所有完全正保迹信道和允许阶数的比较，采用 Choi 相干性的对角态读法，并对所有输入密度矩阵取上确界。",
+      "credit": "Jiaorui Fan、Zhaoqi Wu 与 Shao-Ming Fei 提出全称猜想，并给出与完全退相干可交换的情形。TrureTuring 贡献者提供固定提交中阶数二的 Lean 否证。",
+      "motivation": "归一化 Choi 态给出一种信道相干性度量，信道前后分别施加完全退相干所得输出之间的最大散度给出另一种。原文询问前一个量能否对所有信道控制后一个量。",
+      "statement": "设 $\\phi$ 是任意有限维量子系统之间的完全正、保迹线性映射，输入与输出系统各有固定参考基。对每个实数 $\\alpha\\in(0,1)\\cup(1,2]$，Choi 态相干性是否总是大于等于基于退相干操作的相干性？\n$$\nC_{\\alpha,1}(\\phi)\\ \\ge\\ \\widetilde C_{\\alpha,1}(\\phi).\n$$",
+      "title": "Fan–Wu–Fei 量子信道相干性支配猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025547-8192-FanWuFeiChannelCoherenceDomination",
+  "review_scope": {
+    "boundary_cases": "Orders zero and one are excluded and two is included. Lean also admits empty index types. The paper uses normalized physical states on positive dimensions, and both dimensions of the witness are two.",
+    "correspondence": {
+      "conclusion": "The Choi-state coherence is at least the dephasing-based coherence. The Lean proposition expresses that non-strict inequality with the dephasing-based coherence on the left of ≤.",
+      "correspondence": "The Lean binders encode arbitrary finite bases and CPTP linear maps. Choi normalization, the divergence and both optimization domains are explicit in the frozen definitions.",
+      "definitions": "The target uses matrix-unit tensor amplification, normalized Choi coordinates, real functional calculus for the Rényi divergence at z = 1, product-basis diagonal density states and basis dephasing.",
+      "hypotheses": "The map is complex-linear and completely positive under every ancillary amplification. It preserves trace on every input matrix. The order α belongs to (0,1) ∪ (1,2] at z = 1.",
+      "reviewer": "site-review-5fksd0QHjeV8JwI-xRTkeidhnVfeE9SBGTaZylMham8",
+      "scope": "The frozen target follows Eq. (7) in its diagonal-state formulation. The channel reading admits the same witness comparison state I₄/4, the normalized Choi state of the completely depolarizing qubit channel.",
+      "source_statement": "Fan, Wu and Fei, arXiv:2506.10796v1, §3 p. 8 final paragraph and §5 p. 16 final paragraph. Equations (1)–(3), (5) and (7)–(10) locate the definitions and the order range."
+    },
+    "dependencies": "The target imports Mathlib. The cited disproof imports the pinned TrureTuring module separately. Target elaboration and conversion at the theorem application are assigned to the service and problem-repository CI.",
+    "domains": "Finite square complex matrices on the input and output bases, product-basis matrices for the normalized Choi state, natural ancillary dimensions and a real order α.",
+    "nonvacuity": "CPTP maps and density matrices exist on positive-dimensional systems. The pinned qubit proof supplies the comparison state I₄/4 and the input state diag(1,0), and establishes the relevant bounds at α = 2.",
+    "preparer": "site-publication-914891a564d20aff826b4351ecd7302197675f86",
+    "reviewer": "site-review-5fksd0QHjeV8JwI-xRTkeidhnVfeE9SBGTaZylMham8",
+    "source_sha256": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8",
+    "target_digest": "1d95cef0dd207154c34914ab9fccca495372270825a1aadeb371354415bfb037"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiaorui Fan",
+      "Zhaoqi Wu",
+      "Shao-Ming Fei"
+    ],
+    "locator": "arXiv:2506.10796v1, §3, printed and PDF p. 8, paragraph immediately before §4. The conjecture is repeated in §5, p. 16. The measures and the order range are in Eqs. (1)–(2) and (7)–(10).",
+    "path": "README.md",
+    "prior_credit": "Fan, Wu and Fei pose the all-channel conjecture and establish the comparison for channels that commute with complete dephasing. TrureTuring's D5.S3.Quantum.QuantumChannels.FanWuFeiChannelCoherenceDomination.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 refutes the conjecture using a qubit channel at order 2.",
+    "revision": "914891a564d20aff826b4351ecd7302197675f86",
+    "sha256": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8"
+  },
+  "source_digest": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8",
+  "sources": {
+    "README.md": {
+      "sha256": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix MatrixOrder ComplexOrder\n\n/-- Tensor the matrix map with the identity on an n-dimensional ancillary system. -/\nnoncomputable def FanWuFei.amplification {a b : Type}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (φ : Matrix a a ℂ →ₗ[ℂ] Matrix b b ℂ) (n : ℕ) :\n    Matrix (a × Fin n) (a × Fin n) ℂ →ₗ[ℂ] Matrix (b × Fin n) (b × Fin n) ℂ :=\n  let ancillaBasis := Matrix.stdBasis ℂ (Fin n) (Fin n)\n  let tensorMatrix :=\n    LinearMap.toMatrix\n      (Module.Basis.tensorProduct (Matrix.stdBasis ℂ a a) ancillaBasis)\n      (Module.Basis.tensorProduct (Matrix.stdBasis ℂ b b) ancillaBasis)\n      (TensorProduct.map φ (LinearMap.id : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ))\n  Matrix.toLin (Matrix.stdBasis ℂ (a × Fin n) (a × Fin n))\n    (Matrix.stdBasis ℂ (b × Fin n) (b × Fin n))\n    (Matrix.reindex (Equiv.prodProdProdComm b b (Fin n) (Fin n))\n      (Equiv.prodProdProdComm a a (Fin n) (Fin n)) tensorMatrix)\n\ndef FanWuFei.completelyPositive {a b : Type}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (φ : Matrix a a ℂ →ₗ[ℂ] Matrix b b ℂ) : Prop :=\n  ∀ (n : ℕ) ⦃x : Matrix (a × Fin n) (a × Fin n) ℂ⦄,\n    x.PosSemidef → (FanWuFei.amplification φ n x).PosSemidef\n\n/-- Equations (1) and (2) at z = 1, with spectral powers via functional calculus. -/\nnoncomputable def FanWuFei.renyiDiv {c : Type} [Fintype c] [DecidableEq c]\n    (α : ℝ) (ρ σ : Matrix c c ℂ) : ℝ :=\n  ((RCLike.re (cfc (fun x : ℝ => x ^ ((1 - α) / 2)) σ *\n    cfc (fun x : ℝ => x ^ α) ρ * cfc (fun x : ℝ => x ^ ((1 - α) / 2)) σ).trace) ^\n    (1 / α) - 1) / (α - 1)\n\n/-- Coherence of the normalized Choi state, using the state formulation of Eq. (7). -/\nnoncomputable def FanWuFei.coherence {a b : Type}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (α : ℝ) (φ : Matrix a a ℂ →ₗ[ℂ] Matrix b b ℂ) : ℝ :=\n  sInf {r | ∃ σ : Matrix (a × b) (a × b) ℂ,\n    (σ.PosSemidef ∧ σ.trace = 1) ∧ diagonal (fun i => σ i i) = σ ∧\n    r = FanWuFei.renyiDiv α\n      (fun p q => (Fintype.card a : ℂ)⁻¹ * φ (single p.1 q.1 1) p.2 q.2) σ}\n\n/-- Eq. (10) at z = 1 with the dephasing maps of Eq. (9). -/\nnoncomputable def FanWuFei.commutativityCoherence {a b : Type}\n    [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (α : ℝ) (φ : Matrix a a ℂ →ₗ[ℂ] Matrix b b ℂ) : ℝ :=\n  sSup {r | ∃ ρ : Matrix a a ℂ, (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n    r = FanWuFei.renyiDiv α\n      (φ (diagonal (fun i => ρ i i))) (diagonal (fun i => φ ρ i i))}\n\n/-- Fan, Wu and Fei, arXiv:2506.10796v1, p. 8, with the order range on p. 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : Type) [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (φ : Matrix a a ℂ →ₗ[ℂ] Matrix b b ℂ),\n    FanWuFei.completelyPositive φ → (∀ x, (φ x).trace = x.trace) →\n      ∀ α : ℝ, (0 < α ∧ α < 1) ∨ (1 < α ∧ α ≤ 2) →\n        FanWuFei.commutativityCoherence α φ ≤ FanWuFei.coherence α φ\n",
+    "state": "preparing",
+    "target_digest": "1d95cef0dd207154c34914ab9fccca495372270825a1aadeb371354415bfb037"
+  },
+  "target_id": "proposition"
+}
