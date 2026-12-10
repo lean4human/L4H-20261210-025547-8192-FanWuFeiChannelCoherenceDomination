@@ -24,6 +24,30 @@
           "value": "该猜想比较归一化 Choi 态的相干性与信道前后施加退相干所得输出之间的最大散度。"
         }
       },
+      "review": {
+        "boundary_cases": "Orders zero and one are excluded and two is included. Lean also admits empty index types. The paper uses normalized physical states on positive dimensions, and both dimensions of the witness are two.",
+        "correspondence": {
+          "conclusion": "The Choi-state coherence is at least the dephasing-based coherence. The Lean proposition expresses that non-strict inequality with the dephasing-based coherence on the left of ≤.",
+          "correspondence": "The Lean binders encode arbitrary finite bases and CPTP linear maps. Choi normalization, the divergence and both optimization domains are explicit in the frozen definitions.",
+          "definitions": "The target uses matrix-unit tensor amplification, normalized Choi coordinates, real functional calculus for the Rényi divergence at z = 1, product-basis diagonal density states and basis dephasing.",
+          "hypotheses": "The map is complex-linear and completely positive under every ancillary amplification. It preserves trace on every input matrix. The order α belongs to (0,1) ∪ (1,2] at z = 1.",
+          "reviewer": "site-review-5fksd0QHjeV8JwI-xRTkeidhnVfeE9SBGTaZylMham8",
+          "scope": "The frozen target follows Eq. (7) in its diagonal-state formulation. The channel reading admits the same witness comparison state I₄/4, the normalized Choi state of the completely depolarizing qubit channel.",
+          "source_statement": "Fan, Wu and Fei, arXiv:2506.10796v1, §3 p. 8 final paragraph and §5 p. 16 final paragraph. Equations (1)–(3), (5) and (7)–(10) locate the definitions and the order range."
+        },
+        "dependencies": "The target imports Mathlib. The cited disproof imports the pinned TrureTuring module separately. Target elaboration and conversion at the theorem application are assigned to the service and problem-repository CI.",
+        "domains": "Finite square complex matrices on the input and output bases, product-basis matrices for the normalized Choi state, natural ancillary dimensions and a real order α.",
+        "evidence": {
+          "audit_sha256": "ab34c01b4b621bb38797c70ae0b08322bcfde52d95787544cba40ce997307d69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8097bfac0cb405caf3689104351e2f127a951abf4a5fc2b37feee840a711ec72"
+        },
+        "nonvacuity": "CPTP maps and density matrices exist on positive-dimensional systems. The pinned qubit proof supplies the comparison state I₄/4 and the input state diag(1,0), and establishes the relevant bounds at α = 2.",
+        "preparer": "site-publication-914891a564d20aff826b4351ecd7302197675f86",
+        "reviewer": "site-review-5fksd0QHjeV8JwI-xRTkeidhnVfeE9SBGTaZylMham8",
+        "source_sha256": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8",
+        "target_digest": "1d95cef0dd207154c34914ab9fccca495372270825a1aadeb371354415bfb037"
+      },
       "source": {
         "authors": [
           "Jiaorui Fan",
@@ -36,7 +60,7 @@
         "revision": "914891a564d20aff826b4351ecd7302197675f86",
         "sha256": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d95cef0dd207154c34914ab9fccca495372270825a1aadeb371354415bfb037"
     }
   }
