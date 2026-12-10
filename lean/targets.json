@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-025547-8192-FanWuFeiChannelCoherenceDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every completely positive trace-preserving linear map $\\phi$ between finite-dimensional quantum systems with fixed reference bases, and every real $\\alpha\\in(0,1)\\cup(1,2]$, does the Choi-state coherence dominate the dephasing-based coherence?\n$$\nC_{\\alpha,1}(\\phi)\\ \\ge\\ \\widetilde C_{\\alpha,1}(\\phi).\n$$",
+          "title": "Fan–Wu–Fei conjecture on channel coherence domination",
+          "value": "The conjecture compares coherence of the normalized Choi state with the largest divergence between dephasing before and after applying the channel."
+        },
+        "zh": {
+          "statement": "设 $\\phi$ 是任意有限维量子系统之间的完全正、保迹线性映射，输入与输出系统各有固定参考基。对每个实数 $\\alpha\\in(0,1)\\cup(1,2]$，Choi 态相干性是否总是大于等于基于退相干操作的相干性？\n$$\nC_{\\alpha,1}(\\phi)\\ \\ge\\ \\widetilde C_{\\alpha,1}(\\phi).\n$$",
+          "title": "Fan–Wu–Fei 量子信道相干性支配猜想",
+          "value": "该猜想比较归一化 Choi 态的相干性与信道前后施加退相干所得输出之间的最大散度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiaorui Fan",
+          "Zhaoqi Wu",
+          "Shao-Ming Fei"
+        ],
+        "locator": "arXiv:2506.10796v1, §3, printed and PDF p. 8, paragraph immediately before §4. The conjecture is repeated in §5, p. 16. The measures and the order range are in Eqs. (1)–(2) and (7)–(10).",
+        "path": "README.md",
+        "prior_credit": "Fan, Wu and Fei pose the all-channel conjecture and establish the comparison for channels that commute with complete dephasing. TrureTuring's D5.S3.Quantum.QuantumChannels.FanWuFeiChannelCoherenceDomination.result at 60e05b8f00446405fcf3d4251896a4c004852ef7 refutes the conjecture using a qubit channel at order 2.",
+        "revision": "914891a564d20aff826b4351ecd7302197675f86",
+        "sha256": "1f863a604ad0cb48606c5f58263bada2415ea62dbbaf7240e7a9193370a015d8"
+      },
+      "state": "preparing",
+      "target_digest": "1d95cef0dd207154c34914ab9fccca495372270825a1aadeb371354415bfb037"
+    }
+  }
 }
